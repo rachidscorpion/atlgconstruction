@@ -17,7 +17,7 @@ export async function sendEmail(prevState: any, formData: FormData): Promise<{ s
     try {
         const { error } = await resend.emails.send({
             from: "ATL Great Construction <onboarding@resend.dev>", // Default for testing, change if domain verified
-            to: "atlgreatconstructionandrenovat@gmail.com",
+            to: "atlgreatconstruction@gmail.com",
             subject: `New Contact Form Query from ${name}`,
             text: `Name: ${name}\nEmail: ${email}\nMessage: ${message}`,
             replyTo: email,
