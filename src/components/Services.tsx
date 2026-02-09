@@ -2,10 +2,13 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import { getServiceIcon } from "./ServiceIcons";
 
 interface Service {
+    id: string;
     name: string;
     image: string;
+    description?: string;
 }
 
 interface ServicesProps {
@@ -52,6 +55,7 @@ export default function Services({ services }: ServicesProps) {
                             key={index}
                             className="service-card"
                             variants={itemVariants}
+                            whileHover={{ y: -5 }}
                         >
                             <div className="service-image-wrapper">
                                 <Image
@@ -62,7 +66,13 @@ export default function Services({ services }: ServicesProps) {
                                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                                 />
                                 <div className="service-overlay">
-                                    <h3>{service.name}</h3>
+                                    <div className="service-icon-bg">
+                                        {getServiceIcon(service.id)}
+                                    </div>
+                                    <div className="service-text">
+                                        <h3>{service.name}</h3>
+                                        {service.description && <p className="service-desc">{service.description}</p>}
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
