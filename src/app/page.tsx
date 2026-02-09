@@ -7,21 +7,23 @@ import Hero from "@/components/Hero";
 import Services from "@/components/Services";
 import Contact from "@/components/Contact";
 
+import WhyChooseUs from "@/components/WhyChooseUs";
+import OurProcess from "@/components/OurProcess";
+
 export default function Home() {
   const services = [
-    { name: "New building projects", image: "/services-images/framing.jpg" }, // Using framing as placeholder if specific one missing
-    { name: "Electrical", image: "/services-images/electrical.jpg" },
-    { name: "Plumbing", image: "/services-images/plumbing.jpg" },
-    { name: "Framing", image: "/services-images/framing.jpg" },
-    { name: "Drywall", image: "/services-images/drywall.jpg" },
-    { name: "Painting exterior/ interior", image: "/services-images/painting.jpg" },
-    { name: "Roofing", image: "/services-images/roofing.jpg" },
-    { name: "Siding", image: "/services-images/siding.jpg" },
-    { name: "Flooring", image: "/services-images/flooring.jpg" },
-    { name: "Additions", image: "/services-images/additions.jpg" },
-    { name: "Basement finishing", image: "/services-images/basement-finishing.jpg" },
-    { name: "Kitchen renovations", image: "/services-images/kitchen-renovation.jpg" },
-    { name: "Bathrooms remodeling", image: "/services-images/bathroom-remodelling.jpg" },
+    { id: "additions", name: "New building projects", image: "/services-images/framing.jpg", description: "Expand your living space with custom additions." },
+    { id: "electrical", name: "Electrical", image: "/services-images/electrical.jpg", description: "Safe and efficient wiring for your entire home." },
+    { id: "plumbing", name: "Plumbing", image: "/services-images/plumbing.jpg", description: "Expert piping and fixture solutions." },
+    { id: "framing", name: "Framing", image: "/services-images/framing.jpg", description: "The skeletal strength your home deserves." },
+    { id: "drywall", name: "Drywall", image: "/services-images/drywall.jpg", description: "Seamless wall installation and repair services." },
+    { id: "interior", name: "Painting exterior/ interior", image: "/services-images/painting.jpg", description: "Vibrant colors to refresh your spaces." },
+    { id: "roofing", name: "Roofing", image: "/services-images/roofing.jpg", description: "Top-tier protection for your family and assets." },
+    { id: "siding", name: "Siding", image: "/services-images/siding.jpg", description: "Premium exterior cladding for weather protection." },
+    { id: "flooring", name: "Flooring", image: "/services-images/flooring.jpg", description: "Durable and beautiful flooring for every room." },
+    { id: "kitchen", name: "Kitchen renovations", image: "/services-images/kitchen-renovation.jpg", description: "Gourmet kitchens tailored to your lifestyle." },
+    { id: "basement", name: "Basement finishing", image: "/services-images/basement-finishing.jpg", description: "Transform your basement into a cozy retreat." },
+    { id: "bathroom", name: "Bathrooms remodeling", image: "/services-images/bathroom-remodelling.jpg", description: "Modern designs for your private sanctuary." },
   ];
 
   // Read gallery images
@@ -60,7 +62,11 @@ export default function Home() {
 
       <Hero />
 
+      <WhyChooseUs />
+
       <Services services={services} />
+
+      <OurProcess />
 
       <Gallery images={galleryImages} />
 

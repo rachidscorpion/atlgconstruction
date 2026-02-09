@@ -45,10 +45,17 @@ a {
 }
 
 .logo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
   font-size: 1.5rem;
   font-weight: 700;
   font-family: var(--font-heading);
   letter-spacing: -0.02em;
+}
+
+.logo-image {
+  border-radius: 12px;
 }
 
 .nav-links {
@@ -159,6 +166,67 @@ a {
   opacity: 0.8;
 }
 
+/* Why Choose Us Section */
+.why-choose-us-section {
+  padding: 6rem 3rem;
+  background-color: #111;
+  color: #fff;
+}
+
+.section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 4rem auto;
+}
+
+.section-header h2 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.section-header p {
+  font-size: 1.1rem;
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: #1a1a1a;
+  padding: 2rem;
+  border-radius: 8px;
+  border: 1px solid #333;
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: #555;
+}
+
+.feature-icon {
+  margin-bottom: 1.5rem;
+  color: #fff;
+  display: inline-block;
+}
+
+.feature-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+}
+
+.feature-description {
+  font-size: 0.95rem;
+  opacity: 0.7;
+  line-height: 1.6;
+}
+
 /* Services Section */
 .services-section {
   padding: 6rem 3rem;
@@ -178,18 +246,23 @@ a {
   letter-spacing: 0.05em;
 }
 
+
 .services-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .service-card {
   position: relative;
   aspect-ratio: 1;
-  /* Square aspect ratio */
   cursor: pointer;
   overflow: hidden;
+  border-radius: 12px;
+  /* Reset background since we use image now */
+  background: transparent;
+  padding: 0;
+  border: none;
 }
 
 .service-image-wrapper {
@@ -213,15 +286,312 @@ a {
   bottom: 0;
   left: 0;
   width: 100%;
-  padding: 2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 1.5rem;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.6) 50%, transparent 100%);
   z-index: 10;
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
 }
 
-.service-overlay h3 {
+/* New: Icon "behind" (next to) the name */
+.service-icon-bg {
+  width: 60px;
+  height: 60px;
+  flex-shrink: 0;
+  opacity: 0.9;
+  /* Use a subtle background/backdrop for the icon to pop against image */
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(4px);
+  border-radius: 12px;
+  padding: 0.5rem;
+  /* Add subtle float animation */
+  animation: float 3s ease-in-out infinite;
+}
+
+/* Override svg colors to be white/bright for visibility over dark overlay, or keep original if they pop enough. 
+   For now, let's keep original colors but maybe add a drop shadow */
+.service-icon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+.service-text {
+  flex: 1;
+}
+
+.service-card h3 {
   font-size: 1.5rem;
-  font-weight: 500;
+  font-weight: 600;
   color: #fff;
+  margin-bottom: 0.25rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+}
+
+.service-desc {
+  font-size: 0.9rem;
+  color: #ccc;
+  line-height: 1.4;
+  /* Clamp description to 2 lines */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+
+  50% {
+    transform: translateY(-5px);
+  }
+
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+/* Service Icons CSS */
+.service-icon {
+  width: 100%;
+  height: 100%;
+}
+
+/* Icon Colors */
+.icon-blue {
+  color: #3b82f6;
+}
+
+.icon-indigo {
+  color: #6366f1;
+}
+
+.icon-cyan {
+  color: #06b6d4;
+}
+
+.icon-slate {
+  color: #94a3b8;
+}
+
+.icon-yellow {
+  color: #eab308;
+}
+
+.icon-rose {
+  color: #f43f5e;
+}
+
+.icon-amber {
+  color: #d97706;
+}
+
+.icon-orange {
+  color: #ea580c;
+}
+
+.icon-emerald {
+  color: #10b981;
+}
+
+.icon-red {
+  color: #b91c1c;
+}
+
+.icon-sky {
+  color: #0ea5e9;
+}
+
+/* Icon Animations */
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.anim-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes bounce {
+
+  0%,
+  100% {
+    transform: translateY(-25%);
+    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
+  }
+
+  50% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  }
+}
+
+.anim-bounce {
+  animation: bounce 1s infinite;
+}
+
+.anim-bounce-delay-1 {
+  animation: bounce 2s infinite;
+}
+
+.anim-bounce-delay-2 {
+  animation: bounce 2.5s infinite;
+}
+
+.anim-bounce-delay-3 {
+  animation: bounce 3s infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.anim-spin-slow {
+  animation: spin 10s linear infinite;
+  transform-origin: center;
+}
+
+@keyframes ping {
+
+  75%,
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.anim-ping {
+  animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+  transform-origin: center;
+}
+
+/* Hover Effects (using .service-card:hover parent selector logic) */
+.service-card:hover .hover-slide-right {
+  transform: translateX(4px);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .hover-slide-diag {
+  transform: translate(4px, 4px);
+  transition: transform 0.7s ease;
+}
+
+.service-card:hover .hover-fill-indigo {
+  fill: #e0e7ff;
+  transition: fill 0.3s ease;
+}
+
+.service-card:hover .hover-fill-yellow {
+  fill: #facc15;
+  transition: fill 0.3s ease;
+}
+
+.service-card:hover .hover-stroke-rose {
+  stroke: #fda4af;
+  transition: stroke 0.3s ease;
+}
+
+.service-card:hover .hover-lift {
+  transform: translateY(-4px);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .hover-scale {
+  transform: scale(1.25);
+  transform-origin: center;
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .hover-float-up {
+  transform: translateY(-2px);
+  transition: transform 0.3s ease;
+}
+
+.service-card:hover .hover-rotate-swing {
+  transform: rotate(12deg);
+  transform-origin: bottom;
+  transition: transform 0.3s ease;
+}
+
+
+/* Our Process Section */
+.process-section {
+  padding: 6rem 3rem;
+  background-color: #050505;
+}
+
+.section-label {
+  display: block;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.5rem;
+  opacity: 0.6;
+}
+
+.process-steps-container {
+  position: relative;
+  padding: 2rem 0;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+}
+
+.step-card {
+  background: #111;
+  border: 1px solid #222;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  transition: border-color 0.3s ease;
+}
+
+.step-card:hover {
+  border-color: #444;
+}
+
+.step-icon {
+  width: 64px;
+  height: 64px;
+  background: #fff;
+  color: #000;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem auto;
+  font-weight: bold;
+}
+
+.step-card h3 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+}
+
+.step-card p {
+  font-size: 0.9rem;
+  opacity: 0.7;
+  line-height: 1.6;
 }
 
 /* Contact Section */
@@ -322,44 +692,38 @@ a {
 @media (max-width: 768px) {
   .navbar {
     padding: 1rem;
-    /* Reduce padding */
   }
 
   .logo {
     font-size: 1.1rem;
-    /* Reduce logo size greatly to fit */
     max-width: 70%;
   }
 
   .nav-actions .btn-primary {
     padding: 0.5rem 1rem;
-    /* Smaller button */
     font-size: 0.85rem;
   }
 
   .nav-links {
     display: none;
-    /* Hide default nav links on mobile for simplicity, keep button */
   }
 
   .nav-actions {
     display: block;
-    /* Ensures contact button is visible */
   }
 
   .hero {
     padding: 0 1.5rem;
   }
 
-
-
   .hero h1 {
     font-size: 2.2rem;
-    /* Even smaller for mobile */
   }
 
   .services-section,
-  .contact-section {
+  .contact-section,
+  .why-choose-us-section,
+  .process-section {
     padding: 4rem 1.5rem;
   }
 
@@ -369,31 +733,31 @@ a {
   }
 
   .services-grid {
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-    /* Slightly smaller min-width */
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 
-  .service-overlay {
-    padding: 0.75rem;
+  .service-card {
+    padding: 0;
+    aspect-ratio: 16/9;
   }
 
-  .service-overlay h3 {
-    font-size: 0.9rem;
-    line-height: 1.2;
+  .service-icon-bg {
+    width: 48px;
+    height: 48px;
+    padding: 0.4rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.25rem;
   }
 
   .logo-image {
     width: 52px;
     height: 42px;
   }
-}
 
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.logo-image {
-  border-radius: 12px;
+  .section-header h2 {
+    font-size: 1.75rem;
+  }
 }
