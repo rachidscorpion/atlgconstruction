@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import "./gallery.css";
+import { initializeDatabase } from "@/lib/init-db";
+
+// Initialize database on app startup
+initializeDatabase().catch(console.error);
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
